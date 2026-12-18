@@ -1,0 +1,8 @@
+networkx==3.4.2
+numpy==1.26.4
+kiwipiepy==0.24.1
+fastapi==0.168.0
+uvicorn==0.56.0
+onnxruntime==1.23.2
+tokenizers==0.22.1
+certifi==2026.11.20
