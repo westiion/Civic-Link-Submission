@@ -1,42 +1,52 @@
-# Civic-Link 무인민원발급기 · 최종 제출본
+# Civic-Link | Graph RAG 기반 무인민원발급기
 
-**[Windows 64비트 통합 ZIP 다운로드](https://github.com/westiion/Civic-Link-Submission/releases/download/v1.0.0/Civic-Link-Windows-x64.zip) · [릴리스 및 SHA-256](https://github.com/westiion/Civic-Link-Submission/releases/tag/v1.0.0)**
+Civic-Link는 민원인이 서류 이름을 몰라도 제출 목적을 설명하면 관련 증명서와 신청 절차를 안내하는 키오스크입니다. 잘못된 서류 발급과 불필요한 종이 출력을 줄이기 위해 발급 조건과 전자 제출 방법을 함께 안내합니다.
 
-Windows 실행본에는 이 저장소의 소스, Python, 검색 모델, DB, 그래프, 인덱스가 모두 포함됩니다. GitHub의 Code → Download ZIP 또는 자동 생성된 Source code에는 소스만 포함됩니다. 비공개 저장소이므로 접근 권한이 있는 계정으로 로그인하세요.
+**[Windows 64비트 통합 실행본 다운로드](https://github.com/westiion/Civic-Link-Submission/releases/latest/download/Civic-Link-Windows-x64.zip)** · [최신 릴리스 및 SHA-256](https://github.com/westiion/Civic-Link-Submission/releases/latest)
 
 ## 실행 및 검증
 
-1. 위 통합 ZIP을 다운로드해서 경로가 짧은 폴더에 전체 압축 해제합니다. 별도 Python 설치나 팀 배포본 다운로드가 필요 없습니다.
-2. **Check-Local.bat**을 실행합니다. PASS가 나오면 로컬 TLS 구성, 하이브리드 검색, 리랭커, 그래프 조회 점검을 통과한 것입니다. 이 검사는 외부 AI를 호출하지 않습니다.
-3. **Civic-Link-Local.bat**을 실행합니다. 자동으로 열린 브라우저에서 이용하며, 터미널은 열어 둡니다. 기본 주소는 http://127.0.0.1:8126/kiosk-local/ 입니다. 포트가 사용 중이면 터미널에 표시된 주소를 사용하세요. 종료하려면 Ctrl+C를 누릅니다.
-4. 실제 AI 대화에는 인터넷, 팀 서비스 및 별도 제공되는 팀 이용 코드가 필요합니다. 필요한 서류 찾기 화면에서 직접 입력합니다. 개인정보가 포함된 질문은 사용하지 마세요.
+통합 ZIP에는 소스 코드, Python 실행 환경, 검색 모델, 데이터베이스, 그래프와 검색 인덱스가 포함되어 있습니다. Windows 64비트 환경에서 ZIP 전체를 짧은 경로에 압축 해제한 후 `Civic-Link` 폴더를 엽니다. Python을 따로 설치할 필요가 없습니다.
 
-화면만 확인할 때는 소스의 kiosk/index.html을 직접 엽니다. 예시 응답으로 이용할 수 있습니다. 본인 확인, 결제, 인쇄 및 전자증명서 송신은 실제 장비 및 행정망에 연결되지 않습니다.
+| 확인할 기능 | 실행 방법 | 확인할 결과 |
+| --- | --- | --- |
+| 키오스크 화면과 발급 절차 | `kiosk/index.html`을 브라우저에서 열기 | 예시 응답으로 서류 선택부터 수령까지 진행 |
+| 로컬 검색 엔진 | `Check-Local.bat` 실행 | TLS 구성, 하이브리드 검색, 리랭킹, 그래프 조회 점검 후 `PASS` 표시 |
+| 실제 AI 대화 | `Civic-Link-Local.bat` 실행 후 **필요한 서류 찾기** 선택 | 팀 이용 코드 입력 후 질문에 대한 답변과 관련 근거 확인 |
 
-원본은 Civic-Link-Kiosk 커밋 0ad7463입니다. 제출본은 실행 환경을 포함하도록 실행 스크립트와 안내 문서를 조정했습니다. 키오스크와 Agent 소스는 원본 그대로입니다. 소스 체크아웃에서 실행하려면 통합 ZIP의 server 폴더에서 runtime, data, outputs, licenses 폴더를 체크아웃의 server 아래에 복사하세요.
+**이용 코드 없이도 화면과 로컬 검색 엔진을 각각 확인할 수 있습니다.** GitHub의 **Code → Download ZIP**과 릴리스의 **Source code**에는 소스만 포함되므로, 검색 엔진과 AI 대화는 위의 통합 실행본을 사용합니다.
 
-## 수정할 곳
+### 화면 확인 예시
 
-| 파일 | 역할 |
+1. `kiosk/index.html`을 열고 **필요한 서류 찾기**를 선택합니다.
+2. “회사에 제출할 주민등록 서류는 무엇인가요?”를 입력하고 **질문하기**를 누릅니다.
+3. 추가 확인 화면에서 **과거 주소 내역**을 선택한 뒤 **주민등록표 초본** 안내를 엽니다.
+4. **발급하기**를 선택하면 본인 확인, 표시 항목 설정, 수량 선택, 출력 및 수령 과정을 확인할 수 있습니다. **QR 코드**를 선택하면 전자증명서 제출 가능 기관을 검색하는 방법이 표시됩니다.
+
+### 실제 AI 대화
+
+인터넷 연결, 팀 서비스 및 별도로 제공되는 팀 이용 코드가 필요합니다. 실행 중에는 터미널을 열어 둡니다. 브라우저가 자동으로 열리지 않으면 터미널에 표시된 주소로 접속합니다. 기본 주소는 [로컬 키오스크](http://127.0.0.1:8126/kiosk-local/)입니다. 종료하려면 터미널에서 `Ctrl+C`를 누릅니다.
+
+## 주요 기능과 시스템 구성
+
+- **자연어 민원 안내** — 사용자가 설명한 상황과 대화 맥락을 바탕으로 관련 서류를 찾고, 필요한 경우 추가 정보를 질문합니다.
+- **근거 탐색** — 키워드 검색과 벡터 검색을 결합하고 리랭커로 관련 문서를 선별합니다. 질문에 따라 그래프에서 행정 서비스, 구비 서류, 담당 기관과 법령의 관계를 조회합니다.
+- **발급 및 신청 안내** — 답변에서 관련 서비스로 이동해 발급 항목을 선택하거나 복지 신청 절차와 행정정보 공동이용 조건을 확인할 수 있습니다.
+
+브라우저의 키오스크 화면은 같은 PC의 Python 서버와 통신합니다. 문서 검색, 리랭킹과 그래프 조회는 로컬에서 처리하며, 실제 AI 대화에서는 팀 중계 서비스를 통해 외부 언어 모델을 이용합니다.
+
+## 프로젝트 구조
+
+| 경로 | 역할 |
 | --- | --- |
-| kiosk/index.html, style.css, app.js | 키오스크 배치, 서비스 화면, 발급 절차, 질문과 답변 표시 |
-| kiosk/welfare-graph.js | 복지 안내용 정적 데이터 |
-| kiosk/agent.js | 팀 이용 코드 입력, 대화 상태, 서버 통신과 결과 표시 연결 |
-| scripts/run_kiosk.py | 실행 파일 준비, 화면 복사, 로컬에서만 agent.js 삽입, 서버 시작 |
-| server/scripts, server/src | 팀 배포본의 서버 원본. 설치 과정에서 이 폴더를 덮어쓰지 않습니다. |
+| `kiosk/index.html`, `kiosk/style.css`, `kiosk/app.js` | 화면 구성, 민원 서비스 탐색, 발급 절차 |
+| `kiosk/agent.js` | 서버 통신, 대화 상태 관리, 답변 및 근거 표시 |
+| `kiosk/welfare-graph.js` | 복지 신청 화면의 서비스별 안내 데이터 |
+| `scripts/run_kiosk.py` | 키오스크 화면 준비 및 로컬 서버 실행 |
+| `server/scripts/`, `server/src/` | 서버 구동, 검색, 그래프 조회 및 답변 처리 |
 
-화면 수정 후 BAT를 다시 실행하고 새로고침하세요. server/web/dist는 매번 생성되므로 직접 수정하지 마세요. 브랜치를 만들어 변경한 뒤 PR로 검토하면 됩니다. 이 저장소의 변경은 공개 GitHub Pages에 자동 반영되지 않습니다.
+## 이용 범위와 주의 사항
 
-## 다른 프런트엔드에 연결할 때
-
-같은 출처에서 서버 API를 호출하는 예제는 kiosk/agent.js에 있습니다. 화면을 교체하는 경우 아래 흐름과 server/src/civic_link/webapp.py의 요청 형식을 참고하세요.
-
-1. GET /api/status 로 이용 상태를 확인합니다. 필요한 경우 POST /api/access 에 code와 remember=false를 보냅니다.
-2. POST /api/chat 에 question, history, 필요 시 topics와 직전 sessionId를 보냅니다. application/x-ndjson 응답은 줄 단위로 progress, result, error를 처리합니다.
-3. waiting_for_user이면 options 또는 직접 입력으로 이어서 질문합니다. responded이면 answer, sources, laws를 표시합니다. 세션을 끝낼 때 POST /api/forget 으로 sessionId를 전달합니다.
-
-이 서버는 개인 PC의 루프백 실행을 전제로 합니다. 외부 웹 배포 시 인증, 접근 범위, 비용 제한, 대화 보관 정책을 별도로 검토하세요.
-
-## 저장소 관리
-
-배포 ZIP, server/web 전체, 런타임, DB, 모델, 빌드 결과와 로컬 설정은 Git에서 제외합니다. 인증 코드나 키를 소스, 커밋 메시지, 이슈, 캡처에 넣지 마세요. 파일을 추가할 때는 .gitignore 허용 범위와 git diff --cached를 확인하세요.
+- 실제 AI 대화에서는 질문과 대화 맥락이 외부 서비스로 전송될 수 있습니다. 개인정보가 없는 예시를 사용합니다.
+- 본인 확인, 결제, 인쇄는 화면에서 절차를 재현합니다. 실제 행정망이나 발급 장비에는 연결되지 않습니다.
+- QR 코드는 전자증명서 제출 가능 기관 검색 페이지로 연결됩니다. 스캔만으로 증명서가 발급되거나 전송되지는 않습니다.
